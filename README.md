@@ -52,7 +52,7 @@ O JAR em `target/` é gerado para o sistema em que a compilação foi executada.
 | **Bryan William da Costa Lima** | [Bryan9895](https://github.com/Bryan9895) | **Líder do projeto · Backend** |
 | Caio Salgado Marques | [CaioStack](https://github.com/CaioStack) | Full Stack |
 | Miguel Freitas | [MiguelStack](https://github.com/MiguelStack) | Full Stack |
-| Murilo Belizario |  | Database |
+| Murilo Belizario | [MuriStack](https://github.com/MuriStack) | Database |
 | Mario Gabriel | [gabriel-msv](https://github.com/gabriel-msv) | Designer |
 
 ## Contexto acadêmico
