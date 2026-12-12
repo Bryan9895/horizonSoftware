@@ -1,88 +1,60 @@
-# Horizon Earth — Aplicação integrada (v3.0.3)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/horizonte.svg" width="700" alt="Horizon Earth">
+</p>
 
-Aplicação desktop JavaFX que reúne os três projetos da equipe em um único programa: autenticação de usuários, exploração do globo 3D e agenda de contatos.
+# Horizon Earth
 
-## O que está integrado
-- LoginSystem: cadastro e login local, sessão do usuário e autenticação Google opcional com OAuth 2.0/PKCE.
-- HorizonSoftware: globo 3D, busca de cidades/países, clima atual, previsão de sete dias e marcadores.
-- Agenda de Contatos: cadastro, pesquisa, edição e remoção de contatos.
+**Explore o planeta, consulte a previsão do tempo e organize seus contatos em um aplicativo desktop.**
 
-O login é a porta de entrada. Depois de autenticar, o usuário chega a uma única janela com as abas Globo 3D e Agenda de contatos. A opção Sair encerra a sessão e retorna à tela de autenticação.
+[Baixar](#baixar-e-executar) · [Por que criamos](#por-que-criamos-o-horizon-earth) · [Como foi desenvolvido](#como-foi-desenvolvido) · [Equipe](#equipe)
 
-## Para executar o aplicativo
-O pacote distribuído contém as dependências Java, JavaFX e o banco local H2. Não é necessário instalar MySQL, Docker, Maven, configurar senhas de banco ou executar scripts SQL.
+## Por que criamos o Horizon Earth
 
-Único requisito externo: Java Runtime (JRE) 17 ou superior instalado no computador.
+Encontrar uma cidade no mapa e entender o tempo previsto para ela costuma exigir mais de uma ferramenta. Criamos o Horizon Earth para reunir a localização e a previsão em uma interface visual: você busca um lugar, vê onde ele fica no globo e consulta as condições do tempo sem sair da tela. O projeto também reúne o sistema de login e a Agenda de Contatos da equipe, para que os três módulos possam ser usados no mesmo aplicativo.
 
-Para o arquivo `.jar` rodar, vá em **Actions** no repositório e baixe:
-- `horizon-earth-3.0.3-Linux` no caso de macOS/Linux
-- `horizon-earth-3.0.3-windows` para Windows
+## O que você pode fazer
 
-Depois do download, extraia o arquivo (se necessário), abra um terminal na pasta onde está o arquivo e execute:
+- **Globo 3D:** explore o mapa, busque uma cidade ou país e visualize a localização marcada no globo. Consulte o clima atual e a previsão de sete dias.
+- **Agenda de Contatos:** cadastre, encontre, edite e exclua contatos.
+- **Conta:** crie uma conta local e faça login. As abas **Globo 3D** e **Agenda de Contatos** ficam disponíveis na mesma janela até você sair da sessão.
 
-Windows
-```bash
-java -jar horizon-earth-3.0.3.jar
-```
+## Baixar e executar
 
-Linux / macOS
-```bash
-java -jar horizon-earth-3.0.3.jar
-```
+1. Instale o **Java 17 ou superior** no computador.
+2. Entre na sua conta do GitHub e abra a [página de builds do projeto original](https://github.com/Horizon-Earth/HorizonSoftware/actions/workflows/ci-integrado.yml). Escolha uma execução concluída com sucesso e baixe o arquivo do **Windows** ou do **Linux** em **Artifacts**. Os arquivos do Actions expiram; se um download não estiver disponível, use uma execução mais recente ou compile o projeto.
+3. Extraia o ZIP e abra o `horizon-earth-3.0.3.jar`. Se o duplo clique não funcionar, abra um terminal na pasta extraída e execute:
 
-Use o pacote gerado para o mesmo sistema operacional do computador. O CI publica um JAR para Windows e outro para Linux, pois o JavaFX inclui componentes nativos específicos da plataforma.
+   ```bash
+   java -jar horizon-earth-3.0.3.jar
+   ```
 
-## Banco de dados automático
-No primeiro uso, o aplicativo cria automaticamente as tabelas de login e de contatos. Os dados ficam salvos localmente na pasta do usuário:
-- Windows: `%USERPROFILE%\.horizon-earth\data`
-- Linux: `~/.horizon-earth/data`
+Não há pacote macOS publicado nessa página. Use o arquivo do seu sistema: o JavaFX inclui componentes específicos por plataforma.
 
-O banco é persistente: fechar e abrir o programa novamente não apaga contas nem contatos. Não há servidor externo para configurar.
+**Primeiro acesso:** crie a sua conta no aplicativo. O banco é criado automaticamente na pasta do usuário (`~/.horizon-earth/data` no Linux ou `%USERPROFILE%\.horizon-earth\data` no Windows). O login local e a Agenda funcionam offline. A busca de lugares e a consulta de clima precisam de internet. Entrar com Google é opcional e exige uma configuração OAuth própria.
 
-Os arquivos em `database/login/` e `database/agenda/` documentam a estrutura criada pelo próprio aplicativo. Não precisam ser executados manualmente.
+## Como foi desenvolvido
 
-## Login com Google (opcional)
-O cadastro e o login tradicionais funcionam sem configurar serviços externos. A autenticação Google é opcional e exige credenciais OAuth 2.0 próprias do tipo Aplicativo para computador (Desktop). Sem essas credenciais, basta usar usuário e senha.
+O aplicativo foi escrito em **Java**, com **JavaFX** para a interface e o globo 3D. O sistema de login abre uma janela que reúne a Agenda e o globo em abas. A Agenda usa classes de modelo e de acesso a dados, enquanto o globo consulta o **Open-Meteo** para localizar a cidade escolhida e buscar a previsão. Na versão integrada, o **H2** mantém as contas e os contatos no próprio computador, sem instalar MySQL ou Docker.
 
-## Globo e dados meteorológicos
-A pesquisa de locais e a consulta meteorológica precisam de conexão com a internet. O banco local, o cadastro, o login tradicional e a Agenda não precisam de internet depois que o JAR e o Java estiverem disponíveis.
+Para compilar a partir do código neste repositório, use um **JDK 17+** e o **Maven**:
 
-## Testes e geração do JAR (desenvolvimento)
-Para compilar e executar os testes automatizados:
 ```bash
 mvn --batch-mode clean verify
-```
-
-O arquivo é gerado em:
-```text
-target/horizon-earth-3.0.3.jar
-```
-
-O smoke test valida classes, recursos e a inicialização real das tabelas do banco empacotado:
-```bash
 java -jar target/horizon-earth-3.0.3.jar --smoke-test
 ```
 
-Resultado esperado:
-```text
-HORIZON_DATABASE_OK
-HORIZON_SMOKE_TEST_OK
-```
+O JAR em `target/` é gerado para o sistema em que a compilação foi executada. A [organização Horizon Earth](https://github.com/Horizon-Earth) mantém os repositórios originais. O histórico de commits e a [licença MIT](LICENSE) foram preservados nesta cópia.
 
-## Estrutura principal
-```text
-src/main/java/
-├── br/edu/principal/                 # Aplicação e globo 3D
-├── loginsystem/                      # Autenticação, sessão e banco local
-└── com/mycompany/agendacontatos/     # Agenda de contatos
+## Equipe
 
-resources/
-├── icons/                            # Ícones do login e do Horizon
-├── images/                           # Imagens
-├── style.css                         # Estilo do login
-└── com/mycompany/agendacontatos/     # FXML, CSS e imagens da Agenda
+| Autor | GitHub | Papel |
+| :--- | :--- | :--- |
+| **Bryan William da Costa Lima** | [Bryan9895](https://github.com/Bryan9895) | **Líder do projeto · Backend** |
+| Caio Salgado Marques | [CaioStack](https://github.com/CaioStack) | Full Stack |
+| Miguel Freitas | [MiguelStack](https://github.com/MiguelStack) | Full Stack |
+| Murilo Belizario |  | Database |
+| Mario Gabriel | [gabriel-msv](https://github.com/gabriel-msv) | Designer |
 
-database/
-├── login/                            # Documentação do esquema de usuários
-└── agenda/                           # Documentação do esquema de contatos
-```
+## Contexto acadêmico
+
+O Horizon Earth foi desenvolvido como **trabalho final da disciplina de Programação Orientada a Objetos (POO)** do curso Técnico em Informática do **Instituto Federal do Ceará (IFCE), campus Maranguape**.
